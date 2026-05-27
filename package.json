@@ -1,0 +1,30 @@
+{
+  "name": "garment-wholesale-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready SaaS ERP for Indian Garment Wholesale Industry",
+  "scripts": {
+    "dev": "concurrently --names API,WEB --prefix-colors blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --prefix apps/api",
+    "dev:web": "npm run dev --prefix apps/web",
+    "build:api": "npm run build --prefix apps/api",
+    "build:web": "npm run build --prefix apps/web",
+    "db:generate": "npm run db:generate --prefix packages/database",
+    "db:migrate": "npm run db:migrate --prefix packages/database",
+    "db:migrate:prod": "npm run db:migrate:prod --prefix packages/database",
+    "db:seed": "npm run db:seed --prefix packages/database",
+    "db:studio": "npm run db:studio --prefix packages/database",
+    "db:push": "npm run db:push --prefix packages/database",
+    "install:all": "npm install && npm install --prefix apps/api && npm install --prefix apps/web && npm install --prefix packages/database",
+    "setup": "npm run install:all && npm run db:generate"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
